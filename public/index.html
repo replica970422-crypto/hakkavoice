@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#18392f">
+<title>客語聲作｜客語拼音與歌曲創作</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><nav><a class="brand" href="./"><span>聲</span> 客語聲作</a><div><a href="#words">拼音對照</a><a href="#studio">歌曲創作</a></div></nav></header>
+<main>
+<section class="hero">
+<div><p class="eyebrow">HAKKA VOICE STUDIO</p><h1>查客語，<br>寫一首自己的歌。</h1><p>對照四縣與海陸的讀法，從一句客語開始，把生活寫進歌裡。</p><a class="button" href="#studio">開始創作 <span aria-hidden="true">↗</span></a></div>
+<div class="record" aria-hidden="true"><span>聲</span></div>
+</section>
+<section class="panel" id="words">
+<div class="intro"><h2>客語拼音對照</h2><p>支援客語漢字、華語釋義與拼音搜尋。拼音數字表示調值，1 最低、5 最高。</p></div>
+<div class="filters"><label class="search">搜尋詞彙<input type="search" id="query" placeholder="例如 顛倒、反而、dien24"></label><label>詞彙類別<select id="category"><option value="">全部類別</option><option>日常用詞</option><option>句型語氣</option></select></label><button type="button" class="secondary" id="reset">清除</button></div>
+<p class="meta" id="count" role="status"></p>
+<table><thead><tr><th scope="col">客語詞目</th><th scope="col">華語釋義</th><th scope="col">四縣腔</th><th scope="col">海陸腔</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="meta">資料來源 <a href="https://hakkadict.moe.edu.tw/appendix/" target="_blank" rel="noopener">教育部《臺灣客語辭典》附錄 ↗</a></p>
+</section>
+<section class="panel" id="studio">
+<div class="intro"><h2>客語歌曲創作</h2><p>挑一個想唱的故事，生成歌詞草稿和 AI 音樂提示詞。</p></div>
+<form id="creator">
+<div class="choices">
+<label>歌曲主題<select id="theme"><option>轉屋</option><option>山城落雨</option><option>同朋友去尞</option></select></label>
+<label>曲風<select id="genre"><option>木吉他民謠</option><option>輕快流行</option><option>抒情鋼琴</option></select></label>
+<label>演唱腔調<select id="accent"><option>四縣腔</option><option>海陸腔</option></select></label>
+</div>
+<div class="actions"><button type="submit">生成創作提示</button><button class="secondary" id="example" type="button">載入範例</button></div>
+</form>
+<div class="result"><div class="result-head"><h3 id="song"></h3><button class="secondary" type="button" id="copy">複製 Prompt</button></div>
+<p id="lyrics" class="lyrics"></p><label for="prompt">AI 音樂生成 Prompt</label><textarea id="prompt" rows="7" readonly></textarea><p id="feedback" role="status" class="meta"></p></div>
+</section>
+</main>
+<footer>客語聲作 · HakkaVoice</footer>
+</body></html>
